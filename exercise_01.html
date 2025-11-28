@@ -18,7 +18,17 @@
     <script>
       const { createApp } = Vue;
 
+      /**
+       * Vue application instance for Exercise 01.
+       * This simple application renders a list of characters using v-for.
+       */
       const app = createApp({
+        /**
+         * Returns the initial state of the application.
+         * @returns {Object} The initial data object.
+         * @property {Object[]} characterList - An array of character objects.
+         * @property {string} characterList[].name - The name of the character.
+         */
         data: () => ({
           characterList: [
             { name: "Naruto" },

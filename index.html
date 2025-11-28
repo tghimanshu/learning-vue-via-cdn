@@ -73,8 +73,21 @@
     <script>
       const { createApp } = Vue;
 
-      //   Create App
+      /**
+       * Vue application instance.
+       * This application demonstrates core Vue.js concepts including reactive data,
+       * conditionals, loops, event handling, data binding, computed properties, and watchers.
+       */
       const app = createApp({
+        /**
+         * Returns the initial state of the application.
+         * @returns {Object} The initial data object containing application state.
+         * @property {string} message - A welcome message to display.
+         * @property {string} counterTitle - A title for the counter section.
+         * @property {string[]} listOfAnimes - A list of anime titles to display in a loop.
+         * @property {number} count - The current counter value.
+         * @property {number} incrementAmt - The amount to increment the counter by.
+         */
         data() {
           return {
             message: "Hello Vue World!",
@@ -89,7 +102,15 @@
             incrementAmt: 1,
           };
         },
+        /**
+         * Computed properties for the application.
+         * These properties are cached based on their reactive dependencies.
+         */
         computed: {
+          /**
+           * Calculates a display title based on the current count.
+           * @returns {string} The display title. Returns "Yo - About to spam messages" if count > 10, otherwise "Yo".
+           */
           displayTitle() {
             if (this.count > 10) {
               return "Yo - About to spam messages";
@@ -98,15 +119,37 @@
             }
           },
         },
+        /**
+         * Methods available to the application.
+         * These functions can be triggered by user interactions or other logic.
+         */
         methods: {
+          /**
+           * Updates the increment amount based on user input.
+           * Used for manual event binding example.
+           * @param {Event} event - The DOM event object triggered by the input change.
+           */
           changeIncrementAmt(event) {
             this.incrementAmt = Number(event.target.value);
           },
+          /**
+           * Increments the count by the current incrementAmt.
+           * Triggered by the "Increment" button.
+           */
           incrementAmount() {
             this.count += this.incrementAmt;
           },
         },
+        /**
+         * Watchers for reactive data changes.
+         * Allows performing side effects when data changes.
+         */
         watch: {
+          /**
+           * Watches the 'count' property.
+           * Appends text to the message when the count changes and is truthy.
+           * @param {number} newValue - The new value of the count.
+           */
           count(newValue) {
             if (newValue) {
               this.message += " too long";
